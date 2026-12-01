@@ -14,8 +14,6 @@ with col2:
 
 minuti_lavoro_base = int(ore_lavoro_scelte * 60)
 
-extra_minuti = st.number_input("Minuti extra o da recuperare (+ o -)", value=0, step=5, help="Usa un numero positivo per straordinari/recupero in più, negativo se devi fare meno ore.")
-
 st.subheader("⏸️🍽️ Gestione Pausa")
 inizio_pausa = st.text_input("A che ora hai iniziato pausa?", "12:00")
 fine_pausa = st.text_input("A che ora hai finito pausa?", "13:00")
@@ -49,7 +47,7 @@ if st.button("Calcola orario di uscita"):
                 st.warning("⚠️ Attenzione: l'orario di fine pausa precede quello di inizio! La pausa è stata considerata di 0 minuti.")
                 durata_pausa = 0
 
-            minuti_uscita = m_arrivo + minuti_lavoro_base + durata_pausa + extra_minuti
+            minuti_uscita = m_arrivo + minuti_lavoro_base + durata_pausa
             ora_u = minuti_uscita // 60
             minuto_u = minuti_uscita % 60
 
